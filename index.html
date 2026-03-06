@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Familia Mekem</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-animation">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main class="app">
+    <section class="quiz-shell">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+
+      <div class="top-brand">
+        <div class="brand-pill">Mémoire familiale</div>
+        <h1>Quiz Famille Seigning</h1>
+        <p class="subtitle">
+          Un quiz structuré pour préserver l’histoire familiale et transmettre les informations importantes aux générations futures.
+        </p>
+      </div>
+
+      <!-- MENU PRINCIPAL -->
+      <div id="start-screen" class="screen active">
+        <div class="welcome-card">
+          <h2>Bienvenue</h2>
+          <p>Choisis la partie que tu veux jouer.</p>
+
+          <div class="info-grid">
+            <button class="part-btn" data-part="all">Tout le quiz</button>
+            <button class="part-btn" data-part="Partie 1">Partie 1 — Enfants</button>
+            <button class="part-btn" data-part="Partie 2">Partie 2 — Petits-enfants</button>
+            <button class="part-btn" data-part="Partie 3">Partie 3 — Parents du père</button>
+            <button class="part-btn" data-part="Partie 4">Partie 4 — Parents de la mère</button>
+          </div>
+
+          <div class="contact-entry">
+            <button id="open-contact-btn" class="btn btn-outline">Ouvrir le formulaire de contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div id="contact-screen" class="screen">
+        <div class="contact-card">
+          <h2>Contact</h2>
+
+          <form class="contact-form" id="contact-form">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" placeholder="Ton nom" />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Ton email" />
+
+            <label for="subject">Objet</label>
+            <input type="text" id="subject" name="subject" placeholder="Objet" />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Ton message"></textarea>
+
+            <div class="contact-actions">
+              <button type="button" id="back-home-btn" class="btn btn-outline">Retour au menu</button>
+              <button type="submit" class="btn btn-primary contact-submit">Envoyer</button>
+            </div>
+
+            <p id="contact-feedback" class="contact-feedback"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="quiz-screen" class="screen">
+        <div class="status-bar">
+          <div class="status-card">
+            <span>Partie</span>
+            <strong id="section-name">Partie 1</strong>
+          </div>
+          <div class="status-card">
+            <span>Question</span>
+            <strong id="question-counter">1 / 10</strong>
+          </div>
+          <div class="status-card">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="status-card">
+            <span>Réponses justes</span>
+            <strong id="correct-count">0</strong>
+          </div>
+        </div>
+
+        <div class="section-badge" id="section-badge">Enfants de Monsieur Anatole Mekem et Madame Lontsie Emilienne</div>
+    
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <small id="progress-text">0% complété</small>
+        </div>
+
+        <div class="question-panel">
+          <h2 id="question" class="question-text">Question ici</h2>
+          <div id="answers" class="answers"></div>
+          <p id="feedback" class="feedback"></p>
+        </div>
+
+        <div class="bottom-actions">
+          <button id="menu-btn" class="btn btn-outline">Retour au menu</button>
+          <button id="prev-btn" class="btn btn-outline hidden">Question précédente</button>
+          <button id="next-btn" class="btn btn-secondary hidden">Question suivante</button>
+        </div>
+      </div>
+
+      <!-- FIN -->
+      <div id="end-screen" class="screen">
+        <div class="result-card">
+          <div class="trophy">🏆</div>
+          <h2>Quiz terminé</h2>
+          <p id="final-message" class="final-message"></p>
+
+          <div class="result-stats">
+            <div class="result-box">
+              <span>Score final</span>
+              <strong id="final-score-value">0</strong>
+            </div>
+            <div class="result-box">
+              <span>Total</span>
+              <strong id="final-total-value">0</strong>
+            </div>
+          </div>
+
+          <div class="end-actions">
+            <button id="restart-btn" class="btn btn-primary">Rejouer cette partie</button>
+            <button id="end-menu-btn" class="btn btn-outline">Retour au menu principal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
